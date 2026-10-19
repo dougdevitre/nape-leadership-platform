@@ -33,9 +33,6 @@ const server = http.createServer((req, res) => {
   }
 }).listen(PORT);
 
-// Mirrors PRICING in assets/proposal.js (illustrative values); keep in sync when prices change.
-const PRICING_CHECK = { partner: 2750, invite: 4000 };
-
 const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/connect", "/media"];
 
 (async () => {
@@ -75,50 +72,53 @@ const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/conne
   await page.waitForFunction(() => document.getElementById("m-share-status").textContent.includes("Thanks"));
   await page.unroute("**/api/media");
 
-  // 1c. Proposal calculator: totals follow the selections, budget flags fit, hostile URL state is sanitized
+  // 1c. Proposal options: totals follow the selection and inputs, compare table picks, hostile URL state is sanitized
   await page.goto(`http://localhost:${PORT}/proposal`);
   await page.evaluate(() => localStorage.clear());
-  await page.goto(`http://localhost:${PORT}/proposal#p=partner&t=3&g=invite&a=&h=0&b=0`);
-  const feeds = await page.evaluate(() => ({ annual: document.getElementById("pr-annual").textContent, monthly: document.getElementById("pr-monthly").textContent, onetime: document.getElementById("pr-onetime").textContent }));
-  const expectMonthly = "$" + Math.round(PRICING_CHECK.partner * 0.9).toLocaleString("en-US");
-  if (feeds.monthly !== expectMonthly) throw new Error(`/proposal: monthly ${feeds.monthly} != ${expectMonthly}`);
-  if (feeds.onetime !== "$" + PRICING_CHECK.invite.toLocaleString("en-US")) throw new Error("/proposal: one-time cost wrong: " + feeds.onetime);
-  await page.check('input[name="addon"][value="sync"]');
-  const onetimeAfter = await page.textContent("#pr-onetime");
-  if (onetimeAfter === feeds.onetime) throw new Error("/proposal: add-on did not change one-time cost");
-  await page.fill("#pr-budget", "1000");
-  if (!(await page.textContent("#pr-budget-status")).includes("Over budget")) throw new Error("/proposal: over-budget message missing");
-  await page.fill("#pr-budget", "9000000");
-  if (!(await page.textContent("#pr-budget-status")).includes("Within budget")) throw new Error("/proposal: within-budget message missing");
-  if ((await page.$$("#pr-matrix td.fit")).length !== 9) throw new Error("/proposal: matrix should mark all 9 options as fitting a large budget");
-  await page.click('#pr-matrix [data-pick="essentials|1"]');
-  if ((await page.getAttribute('input[name="pkg"][value="essentials"]', "checked")) === null) throw new Error("/proposal: matrix pick did not select package");
-  await page.goto(`http://localhost:${PORT}/proposal#p=%3Cimg%20src%3Dx%3E&t=99&g=nope&a=bogus&h=9999&b=-5`);
-  const hostileOk = await page.evaluate(() => !document.querySelector("#pr-terms img, #pr-summary img") && document.getElementById("pr-hours-out").textContent === "20");
+  await page.goto(`http://localhost:${PORT}/proposal#o=build`);
+  if ((await page.textContent("#pr-annual")) !== "$40,000") throw new Error("/proposal: one-time build should be $40,000");
+  if ((await page.$$("#pr-options input[name=opt]")).length !== 4) throw new Error("/proposal: expected four options");
+  await page.check('input[name="opt"][value="webinar"]');
+  if (await page.$eval('[data-for="webinar"]', el => el.hidden)) throw new Error("/proposal: webinar inputs not shown");
+  if ((await page.textContent("#pr-annual")) !== "$20,000") throw new Error("/proposal: 4 webinars x 50 x $100 should be $20,000: " + await page.textContent("#pr-annual"));
+  await page.$eval("#pr-attendees", el => { el.value = "80"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  if (!(await page.textContent("#pr-billing-hint")).includes("the flat fee costs less")) throw new Error("/proposal: flat-fee hint missing at 80 attendees");
+  await page.check('input[name="billing"][value="flat"]');
+  if ((await page.textContent("#pr-annual")) !== "$20,000") throw new Error("/proposal: 4 flat-fee webinars should be $20,000");
+  await page.check('input[name="opt"][value="share"]');
+  if ((await page.textContent("#pr-annual")) !== "$0") throw new Error("/proposal: revenue share upfront should be $0");
+  await page.$eval("#pr-participants", el => { el.value = "80"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  if (!(await page.textContent("#pr-lines")).includes("$40,000")) throw new Error("/proposal: 80 participants x $500 should fund $40,000");
+  await page.click('#pr-matrix [data-pick="retainer"]');
+  if ((await page.getAttribute('input[name="opt"][value="retainer"]', "checked")) === null) throw new Error("/proposal: compare pick did not select option");
+  if ((await page.textContent("#pr-annual")) !== "$5,000" || !(await page.textContent("#pr-lines")).includes("$60,000")) throw new Error("/proposal: retainer should be $5,000/mo, $60,000 total");
+  await page.goto(`http://localhost:${PORT}/proposal#o=%3Cimg%20src%3Dx%3E&n=99999&w=-3&a=abc&b=nope`);
+  const hostileOk = await page.evaluate(() => !document.querySelector("#pr-options img, .pr-summary img")
+    && document.querySelector('input[name="opt"]:checked').value === "build"
+    && document.getElementById("pr-participants-out").textContent === "500"
+    && document.getElementById("pr-webinars-out").textContent === "1"
+    && document.getElementById("pr-attendees-out").textContent === "50");
   if (!hostileOk) throw new Error("/proposal: hostile hash state not sanitized");
   await page.evaluate(() => localStorage.clear());
 
-  // 1d. Final plan PDF: document reflects choices and escapes notes; toggles work; print shows only the document
-  await page.goto(`http://localhost:${PORT}/proposal#p=standard&t=3&g=roster&a=legal,sync&h=4&b=15000`);
+  // 1d. Final PDF: document reflects the selection and escapes notes; toggles work; print shows only the document
+  await page.goto(`http://localhost:${PORT}/proposal#o=share&n=40&w=4&a=50&b=person`);
   await page.fill("#pr-who", "Jane <b>Smith</b>, Example County");
   await page.fill("#pr-notes", 'Pilot first.\n<img src=x onerror="window.__pwned=1">');
-  const docHtml = await page.$eval("#pr-doc", el => el.innerHTML);
   const docText = await page.$eval("#pr-doc", el => el.textContent);
-  if (!docText.includes("Support plan") || !docText.includes("Standard") || !docText.includes("Roster-checked sign-up")) throw new Error("/proposal: plan document missing selections");
+  if (!docText.includes("Support option") || !docText.includes("Option 3: Revenue share") || !docText.includes("$20,000")) throw new Error("/proposal: document missing selection");
   if (!docText.includes("Jane <b>Smith</b>")) throw new Error("/proposal: prepared-for name not shown as literal text");
   if (await page.$("#pr-doc img") || (await page.evaluate(() => window.__pwned))) throw new Error("/proposal: notes were not escaped");
-  if (!docText.includes("over your $15,000 budget")) throw new Error("/proposal: over-budget consideration missing");
-  if (!docText.includes("member accounts")) throw new Error("/proposal: progress-sync consideration/decision missing");
   await page.uncheck("#pr-inc-compare");
-  if ((await page.$eval("#pr-doc", el => el.textContent)).includes("How your plan compares")) throw new Error("/proposal: compare toggle ignored");
-  await page.uncheck("#pr-inc-features");
-  if ((await page.$eval("#pr-doc", el => el.textContent)).includes("package covers")) throw new Error("/proposal: features toggle ignored");
+  if ((await page.$eval("#pr-doc", el => el.textContent)).includes("All four options compared")) throw new Error("/proposal: compare toggle ignored");
+  await page.uncheck("#pr-inc-questions");
+  if ((await page.$eval("#pr-doc", el => el.textContent)).includes("Questions to settle")) throw new Error("/proposal: questions toggle ignored");
   await page.reload();
   if ((await page.inputValue("#pr-who")) !== "Jane <b>Smith</b>, Example County") throw new Error("/proposal: prepared-for name not remembered on this device");
   await page.emulateMedia({ media: "print" });
   const hiddenInPrint = await page.evaluate(() => ["#pr-main", "#pr-compare", ".site-nav", "#pr-doc-form"].every(sel => getComputedStyle(document.querySelector(sel)).display === "none")
     && getComputedStyle(document.getElementById("pr-doc")).display !== "none");
-  if (!hiddenInPrint) throw new Error("/proposal: print view should show only the plan document");
+  if (!hiddenInPrint) throw new Error("/proposal: print view should show only the document");
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   if (pdf.length < 5000 || pdf.slice(0, 4).toString() !== "%PDF") throw new Error("/proposal: PDF was not produced");
   await page.emulateMedia({ media: "screen" });

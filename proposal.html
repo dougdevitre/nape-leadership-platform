@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Proposal — NAPE Leadership</title>
-<meta name="description" content="Build a hosting, maintenance, and administrator support plan for the NAPE Leadership platform and see what each option costs and includes.">
+<meta name="description" content="Four simple support options for the NAPE Leadership platform: a one-time build, webinars, a revenue share, or a monthly retainer.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1E2E4F">
 <meta property="og:site_name" content="NAPE Executive Leadership Experience">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Proposal — NAPE Leadership">
-<meta property="og:description" content="Build a hosting, maintenance, and administrator support plan for the NAPE Leadership platform and see what each option costs and includes.">
+<meta property="og:description" content="Four simple support options for the NAPE Leadership platform: a one-time build, webinars, a revenue share, or a monthly retainer.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,69 +45,67 @@
   <div class="wrap">
     <div class="section-head">
       <span class="banner-tag">Proposal</span>
-      <h2>Build your support plan</h2>
-      <p>Choose a term, a package, and how members get access. The estimate updates as you go and shows what each choice includes. Nothing is sent anywhere until you choose to email the plan.</p>
+      <h2>Four simple support options</h2>
+      <p>Pick the option that fits NAPE best. Adjust the numbers to see what it costs, then compare all four side by side. Nothing is sent anywhere until you choose to email it.</p>
     </div>
-
-    <div class="pr-notice" id="pr-illustrative" role="note"><b>Illustrative pricing.</b> The figures on this page are placeholders for planning. Final pricing is confirmed in a statement of work. Clerk, Vercel, and Airtable subscriptions are billed by those vendors and are not included.</div>
 
     <div class="pr-layout">
       <form id="pr-form" class="pr-steps" autocomplete="off">
 
         <div class="card pr-step">
-          <h3><span class="pr-num">1</span> Term</h3>
-          <p class="pr-help">Longer terms lower the service rate and hold it steady.</p>
-          <div class="opt-grid three" id="pr-terms" role="radiogroup" aria-label="Term"></div>
+          <h3><span class="pr-num">1</span> Choose an option</h3>
+          <p class="pr-help">Listed from the least ongoing commitment to the most support.</p>
+          <div class="opt-grid two" id="pr-options" role="radiogroup" aria-label="Support option"></div>
         </div>
 
         <div class="card pr-step">
-          <h3><span class="pr-num">2</span> Package</h3>
-          <p class="pr-help">Monthly service fee at your chosen term. Every package includes hosting, monitoring, patching, backups, and bug fixes.</p>
-          <div class="opt-grid three" id="pr-packages" role="radiogroup" aria-label="Package"></div>
-        </div>
+          <h3><span class="pr-num">2</span> Your numbers</h3>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">3</span> How members get access</h3>
-          <p class="pr-help">One-time build for the members-only login. This choice changes cost the most.</p>
-          <div class="opt-grid" id="pr-gating" role="radiogroup" aria-label="Member access model"></div>
-        </div>
-
-        <div class="card pr-step">
-          <h3><span class="pr-num">4</span> Optional add-ons</h3>
-          <p class="pr-help">One-time items. Add only what you need.</p>
-          <div class="opt-grid" id="pr-addons"></div>
-          <div class="pr-hours">
-            <label for="pr-hours">Extra enhancement hours per month: <b id="pr-hours-out">0</b></label>
-            <input type="range" id="pr-hours" min="0" max="20" step="1" value="0" aria-describedby="pr-hours-help">
-            <p class="pr-help" id="pr-hours-help">Added to your package's included hours at <span id="pr-hours-rate"></span> per hour.</p>
+          <div data-for="build">
+            <p class="pr-help">No numbers needed. Option 1 is a single payment of $40,000, which is 20% off the standard $50,000 price.</p>
           </div>
-        </div>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">5</span> Your budget <span class="pr-opt">(optional)</span></h3>
-          <div class="form-field">
-            <label for="pr-budget">Most you would like to spend per year</label>
-            <input type="number" id="pr-budget" inputmode="numeric" min="0" step="500" placeholder="For example 25000" aria-describedby="pr-budget-help">
-            <p class="pr-help" id="pr-budget-help">We compare it to the average yearly cost, with one-time costs spread across the term.</p>
+          <div data-for="webinar" hidden>
+            <div class="pr-hours" style="margin-top:0;padding-top:0;border-top:none">
+              <label for="pr-webinars">Number of webinars: <b id="pr-webinars-out">4</b></label>
+              <input type="range" id="pr-webinars" min="1" max="24" step="1" value="4">
+            </div>
+            <div class="pr-hours">
+              <label for="pr-attendees">Attendees per webinar: <b id="pr-attendees-out">50</b></label>
+              <input type="range" id="pr-attendees" min="1" max="1000" step="1" value="50" aria-describedby="pr-billing-hint">
+            </div>
+            <div class="pr-hours pr-billing" role="radiogroup" aria-labelledby="pr-billing-h">
+              <span class="pr-billing-h" id="pr-billing-h">How NAPE is billed</span>
+              <label><input type="radio" name="billing" value="person" checked> $100 per person</label>
+              <label><input type="radio" name="billing" value="flat"> $5,000 flat fee per webinar</label>
+              <p class="pr-help" id="pr-billing-hint" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div data-for="share" hidden>
+            <div class="pr-hours" style="margin-top:0;padding-top:0;border-top:none">
+              <label for="pr-participants">Participants per year: <b id="pr-participants-out">40</b></label>
+              <input type="range" id="pr-participants" min="1" max="500" step="1" value="40" aria-describedby="pr-share-help">
+              <p class="pr-help" id="pr-share-help">Each participant pays $2,500 instead of $2,000. The $2,000 still covers the leadership program and expenses; the $500 add-on covers the online portion.</p>
+            </div>
+          </div>
+
+          <div data-for="retainer" hidden>
+            <p class="pr-help">No numbers needed. Option 4 is $5,000 per month for 12 months ($60,000 total).</p>
           </div>
         </div>
       </form>
 
       <aside class="pr-summary card" aria-labelledby="pr-sum-h">
-        <h3 id="pr-sum-h">Your estimate</h3>
-        <div class="pr-big"><span id="pr-annual">$0</span><small>per year, on average</small></div>
-        <div id="pr-budget-status" class="bud" hidden aria-live="polite"></div>
-        <dl class="pr-lines">
-          <div><dt>Monthly service</dt><dd id="pr-monthly">$0</dd></div>
-          <div><dt>One-time build and add-ons</dt><dd id="pr-onetime">$0</dd></div>
-          <div><dt>First-year cost</dt><dd id="pr-first">$0</dd></div>
-          <div class="strong"><dt id="pr-total-label">Total</dt><dd id="pr-total">$0</dd></div>
-        </dl>
+        <h3 id="pr-sum-h">Your selection</h3>
+        <p class="pr-help" id="pr-sum-name" style="margin:0;font-weight:600;color:var(--navy)"></p>
+        <div class="pr-big"><span id="pr-annual">$0</span><small id="pr-unit"></small></div>
+        <dl class="pr-lines" id="pr-lines"></dl>
         <p class="pr-savings" id="pr-savings"></p>
-        <h4>What you get</h4>
+        <h4>What's included</h4>
         <ul class="pr-gets" id="pr-gets"></ul>
         <div class="pr-actions no-print">
-          <a class="btn btn-gold" id="pr-to-final" href="#pr-final">Create my final PDF</a>
+          <a class="btn btn-gold" id="pr-to-final" href="#pr-final">Create my PDF</a>
           <a class="btn btn-outline btn-small" id="pr-mailto" href="#">Email summary to Doug</a>
           <button type="button" class="btn btn-outline btn-small" id="pr-copy">Copy summary</button>
           <button type="button" class="btn btn-outline btn-small" id="pr-link">Copy link</button>
@@ -123,23 +121,20 @@
   <div class="wrap">
     <div class="section-head">
       <span class="banner-tag">Compare</span>
-      <h2>Every option at a glance</h2>
+      <h2>All four options at a glance</h2>
       <p id="pr-matrix-note"></p>
     </div>
     <div class="pr-table-wrap"><table class="pr-table" id="pr-matrix"></table></div>
 
-    <h3 style="margin:36px 0 12px">What each package includes</h3>
-    <div class="pr-table-wrap"><table class="pr-table pr-feat" id="pr-features"></table></div>
-
     <div class="card" style="margin-top:32px">
-      <h3 style="margin-bottom:8px">Decisions to settle at kickoff</h3>
+      <h3 style="margin-bottom:8px">Questions to settle before signing</h3>
       <ul class="pr-decisions">
-        <li><b>How people become members.</b> Invite, roster check, or dues-linked. It sets the one-time build cost.</li>
-        <li><b>Where membership truth lives.</b> In the login system only, or synced from NAPE's own membership records.</li>
-        <li><b>Where progress is kept.</b> On each member's device as today, or in member accounts (needs privacy and legal review).</li>
-        <li><b>Who administers access.</b> A named administrator and a backup.</li>
+        <li><b>Revenue share.</b> Who collects the $2,500 fee, when the $500 add-on is paid out, and whether there is a yearly minimum.</li>
+        <li><b>Webinars.</b> Whether per-person pricing counts registrations or attendance, and any minimum.</li>
+        <li><b>Combining options.</b> For example, the revenue share plus webinars.</li>
+        <li><b>Written agreement.</b> Payment terms and platform ownership for the chosen option.</li>
       </ul>
-      <p class="pr-help" style="margin-top:12px">This page is a planning tool, not legal advice. Privacy, membership terms, and the handling of member reflections should be reviewed by NAPE's counsel.</p>
+      <p class="pr-help" style="margin-top:12px">All options are proposals for discussion and subject to a written agreement. This page is a planning tool, not legal or financial advice.</p>
     </div>
   </div>
 </section>
@@ -148,8 +143,8 @@
   <div class="wrap">
     <div class="section-head no-print">
       <span class="banner-tag">Final step</span>
-      <h2>Create your plan PDF</h2>
-      <p>The document below is built from your choices and updates as you change them. Add your name and any notes, then save it as a PDF to keep, share with your team, or send to Doug.</p>
+      <h2>Create your PDF</h2>
+      <p>The document below is built from your selection and updates as you change it. Add your name and any notes, then save it as a PDF to keep, share with your team, or send to Doug.</p>
     </div>
 
     <form class="card pr-final-tools no-print" id="pr-doc-form" autocomplete="off">
@@ -164,18 +159,18 @@
         </div>
       </div>
       <div class="pr-checks">
-        <label><input type="checkbox" id="pr-inc-features" checked> Include the full list of what my package covers</label>
-        <label><input type="checkbox" id="pr-inc-compare" checked> Include the comparison of all options</label>
+        <label><input type="checkbox" id="pr-inc-questions" checked> Include the questions to settle</label>
+        <label><input type="checkbox" id="pr-inc-compare" checked> Include the comparison of all four options</label>
       </div>
       <div class="pr-actions">
         <button type="button" class="btn btn-gold" id="pr-save">Save as PDF</button>
-        <a class="btn btn-outline" id="pr-mailto2" href="#">Email Doug about this plan</a>
+        <a class="btn btn-outline" id="pr-mailto2" href="#">Email Doug about this option</a>
       </div>
-      <p class="pr-help" style="margin:12px 0 0">In the print dialog, choose &ldquo;Save as PDF.&rdquo; The document is built on this device and nothing is uploaded. To send it, attach the saved file to your email. The plan link inside the document lets Doug reopen your exact choices.</p>
+      <p class="pr-help" style="margin:12px 0 0">In the print dialog, choose &ldquo;Save as PDF.&rdquo; The document is built on this device and nothing is uploaded. To send it, attach the saved file to your email. The link inside the document lets Doug reopen your exact selection.</p>
       <p class="sr-only" id="pr-doc-live" aria-live="polite"></p>
     </form>
 
-    <article class="pr-paper" id="pr-doc" aria-label="Preview of your plan document"></article>
+    <article class="pr-paper" id="pr-doc" aria-label="Preview of your option document"></article>
   </div>
 </section>
 
