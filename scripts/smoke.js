@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
 // Mirrors PRICING in assets/proposal.js (illustrative values); keep in sync when prices change.
 const PRICING_CHECK = { partner: 2750, invite: 4000 };
 
-const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/connect", "/media"];
+const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/connect", "/media", "/calculator"];
 
 (async () => {
   const launchOpts = {};
@@ -126,6 +126,42 @@ const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/conne
   await page.evaluate(() => Object.values(NAPE.KEYS).forEach(k => localStorage.removeItem(k)));
   await page.reload();
   if ((await page.inputValue("#pr-who")) !== "") throw new Error("/proposal: prepared-for name survived clearing device data");
+  await page.evaluate(() => localStorage.clear());
+
+  // 1e. Practice value calculator: four costs, net value, evidence gaps, escaping, clear
+  await page.goto(`http://localhost:${PORT}/calculator`);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  if (!(await page.textContent("#vc-verdict")).includes("Enter the practice")) throw new Error("/calculator: empty state wrong");
+  await page.fill("#vc-participants", "100");
+  await page.fill("#vc-completers", "80");
+  await page.fill("#vc-prepared", "50");
+  await page.fill("#vc-direct", "20000");
+  await page.fill("#vc-staff-hours", "10");
+  await page.fill("#vc-staff-rate", "50");
+  await page.fill("#vc-visits", "10");
+  await page.fill("#vc-visit-hours", "2");
+  await page.fill("#vc-wage", "15");
+  await page.fill("#vc-pocket", "5");
+  await page.fill("#vc-avoided", "10");
+  await page.fill("#vc-avoided-cost", "5000");
+  const vc = await page.evaluate(() => ({ agency: document.getElementById("vc-o-agency").textContent, part: document.getElementById("vc-o-part").textContent, net: document.getElementById("vc-net").textContent, comp: document.getElementById("vc-o-percomp").textContent, prep: document.getElementById("vc-o-perprep").textContent, opp: document.getElementById("vc-o-opp").textContent }));
+  // agency = 20,000 + 100*10*50 = 70,000; participant = 100*10*2*15 + 100*10*5 = 35,000; benefit 50,000; net -20,000
+  if (vc.agency !== "$70,000" || vc.part !== "$35,000" || vc.net !== "\u2212$20,000" || vc.comp !== "$875" || vc.prep !== "$1,400")
+    throw new Error("/calculator: math wrong " + JSON.stringify(vc));
+  if (!vc.opp.includes("30 completers have not yet shown")) throw new Error("/calculator: preparedness gap missing");
+  if (!(await page.textContent("#vc-gaps")).includes("comparison that shows the practice")) throw new Error("/calculator: evidence gap missing");
+  await page.fill("#vc-name", "<img src=x onerror=window.__vc=1>");
+  await page.fill("#vc-alt", "<b>vouchers</b>");
+  await page.fill("#vc-alt-cost", "100");
+  if (await page.$("#vc-main img") || (await page.evaluate(() => window.__vc))) throw new Error("/calculator: input not escaped");
+  if (!(await page.textContent("#vc-o-opp")).includes("700 \u00d7 <b>vouchers</b>")) throw new Error("/calculator: opportunity cost wrong");
+  await page.reload();
+  if ((await page.inputValue("#vc-participants")) !== "100") throw new Error("/calculator: inputs not remembered on this device");
+  await page.click("#vc-reset");
+  if ((await page.textContent("#vc-net")) !== "$0") throw new Error("/calculator: clear failed");
+  await page.click("#vc-example");
+  if (!(await page.inputValue("#vc-name")).startsWith("Example")) throw new Error("/calculator: example not loaded");
   await page.evaluate(() => localStorage.clear());
 
   // 2. Importing a hostile plan file normalizes and renders cleanly

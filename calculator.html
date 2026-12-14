@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Value Calculator — NAPE Leadership</title>
+<meta name="description" content="Weigh what a practice costs your budget, your staff and the people you supervise against what it delivers, including the value that is hard to put in dollars.">
+<meta name="theme-color" content="#1E2E4F">
+<meta property="og:site_name" content="NAPE Executive Leadership Experience">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practice Value Calculator — NAPE Leadership">
+<meta property="og:description" content="Weigh what a practice costs your budget, your staff and the people you supervise against what it delivers.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>@media print { @page { size: letter; margin: 0.5in; } }</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/"><span class="mark">N</span>NAPE Leadership</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/journey">Journey</a></li>
+      <li><a href="/growth">Growth Plan</a></li>
+      <li><a href="/reflections">Reflections</a></li>
+      <li><a href="/resources">Resources</a></li>
+      <li><a href="/connect">Connect</a></li>
+      <li><a href="/media">Media</a></li>
+      <li><a href="/calculator" class="active" aria-current="page">Calculator</a></li>
+      <li><a class="nav-progress" href="/growth"><span class="dot"></span><span data-progress>Start your plan</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="proto-banner" role="note">Prototype preview — for demonstration and feedback only. Program details are subject to change and Board approval. <a href="/terms">Learn more</a></div>
+
+<section id="vc-main" style="padding-top:56px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="banner-tag">Stewardship</span>
+      <h2>Is this practice worth what it costs?</h2>
+      <p>Weigh one practice or program across four kinds of cost: financial, human, opportunity, and the cost to the people you supervise. Then set what it delivers beside them, including value that is hard to put in dollars. Everything stays on this device.</p>
+    </div>
+
+    <div class="vc-notice" role="note"><b>A discussion aid, not an audit.</b> Use your own figures and your best estimates. Results are only as good as the numbers you enter, and a low score is a prompt to look closer, not a verdict. <button type="button" class="link-btn" id="vc-example">Load example numbers</button> to see how it works (illustrative only, not real data).</div>
+
+    <div class="pr-layout">
+      <form id="vc-form" class="pr-steps" autocomplete="off">
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">1</span> The practice</h3>
+          <p class="pr-help">Name it and say how many people it reaches in a year.</p>
+          <div class="form-field"><label for="vc-name">Practice or program</label><input type="text" id="vc-name" maxlength="120" placeholder="For example, a cognitive-behavioral group program"></div>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-participants">People enrolled per year</label><input type="number" id="vc-participants" min="0" step="1" inputmode="numeric"></div>
+            <div class="form-field"><label for="vc-completers">People who complete it</label><input type="number" id="vc-completers" min="0" step="1" inputmode="numeric"></div>
+            <div class="form-field"><label for="vc-prepared">Completers who showed the skills (not just attended)</label><input type="number" id="vc-prepared" min="0" step="1" inputmode="numeric" aria-describedby="vc-prepared-help"></div>
+          </div>
+          <p class="pr-help" id="vc-prepared-help">Completion shows attendance and participation. Leave the last box blank if you do not measure skills; the gap is part of the answer.</p>
+        </div>
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">2</span> Financial cost</h3>
+          <p class="pr-help">Dollars the agency spends on the practice each year, apart from staff time.</p>
+          <div class="form-field"><label for="vc-direct">Direct cost per year (contracts, materials, licenses, space)</label><input type="number" id="vc-direct" min="0" step="100" inputmode="decimal"></div>
+        </div>
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">3</span> Human cost</h3>
+          <p class="pr-help">Staff time, energy and attention. Count delivery, referrals, tracking, reporting and follow-up.</p>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-staff-hours">Staff hours per enrolled person per year</label><input type="number" id="vc-staff-hours" min="0" step="0.5" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-staff-rate">Staff cost per hour (salary plus benefits)</label><input type="number" id="vc-staff-rate" min="0" step="1" inputmode="decimal"></div>
+          </div>
+        </div>
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">4</span> Participant cost</h3>
+          <p class="pr-help">The burden on people under supervision: missed work, childcare, transportation and fees.</p>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-visits">Required sessions or visits per person</label><input type="number" id="vc-visits" min="0" step="1" inputmode="numeric"></div>
+            <div class="form-field"><label for="vc-visit-hours">Hours each one takes, including travel</label><input type="number" id="vc-visit-hours" min="0" step="0.25" inputmode="decimal"></div>
+          </div>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-wage">Value of a participant's hour (for example, wages lost)</label><input type="number" id="vc-wage" min="0" step="0.5" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-pocket">Out-of-pocket per visit (childcare, transport, fees)</label><input type="number" id="vc-pocket" min="0" step="1" inputmode="decimal"></div>
+          </div>
+        </div>
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">5</span> What it delivers (tangible)</h3>
+          <p class="pr-help">Outcomes you can count and price. Use only results you can tie to this practice.</p>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-avoided">Adverse outcomes avoided per year (for example, revocations)</label><input type="number" id="vc-avoided" min="0" step="1" inputmode="numeric"></div>
+            <div class="form-field"><label for="vc-avoided-cost">Cost of each one avoided (jail days, court time, staff time)</label><input type="number" id="vc-avoided-cost" min="0" step="100" inputmode="decimal"></div>
+          </div>
+          <div class="form-field"><label for="vc-other">Other savings per year you can document</label><input type="number" id="vc-other" min="0" step="100" inputmode="decimal"></div>
+          <div class="form-field"><label for="vc-evidence">How do you know the practice caused these results?</label>
+            <select id="vc-evidence">
+              <option value="none">We have not measured it</option>
+              <option value="anecdotal">Staff impressions and stories</option>
+              <option value="prepost">Before-and-after numbers for our own participants</option>
+              <option value="comparison">A comparison group in our agency</option>
+              <option value="rigorous">A rigorous evaluation (randomized or strong quasi-experimental)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">6</span> Opportunity cost</h3>
+          <p class="pr-help">What else could these agency resources do? Name one alternative and its cost per person or per unit.</p>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-alt">Alternative use</label><input type="text" id="vc-alt" maxlength="80" placeholder="For example, transportation vouchers"></div>
+            <div class="form-field"><label for="vc-alt-cost">Cost per person or unit</label><input type="number" id="vc-alt-cost" min="0" step="1" inputmode="decimal"></div>
+          </div>
+        </div>
+
+        <div class="card pr-step">
+          <h3><span class="pr-num">7</span> What is harder to measure (intangible)</h3>
+          <p class="pr-help">Rate each from 1 (poor) to 5 (strong). Choose "Not known" when you lack the information; those become the evidence to gather.</p>
+          <div id="vc-ratings" class="vc-ratings"></div>
+        </div>
+      </form>
+
+      <aside class="pr-summary card" aria-labelledby="vc-sum-h">
+        <h3 id="vc-sum-h">Value summary</h3>
+        <div class="pr-big"><span id="vc-net">$0</span><small id="vc-net-label">net value to the agency per year</small></div>
+        <div id="vc-verdict" class="bud" aria-live="polite"></div>
+        <dl class="pr-lines">
+          <div><dt>Financial cost</dt><dd id="vc-o-fin">$0</dd></div>
+          <div><dt>Human cost (<span id="vc-o-hours">0</span> staff hours)</dt><dd id="vc-o-human">$0</dd></div>
+          <div class="strong"><dt>Agency cost per year</dt><dd id="vc-o-agency">$0</dd></div>
+          <div><dt>Participant cost (<span id="vc-o-phours">0</span> hours)</dt><dd id="vc-o-part">$0</dd></div>
+          <div><dt>Tangible value delivered</dt><dd id="vc-o-benefit">$0</dd></div>
+          <div><dt>Agency cost per completer</dt><dd id="vc-o-percomp">—</dd></div>
+          <div><dt>Per person who showed the skills</dt><dd id="vc-o-perprep">—</dd></div>
+          <div><dt>Intangible score</dt><dd id="vc-o-score">—</dd></div>
+        </dl>
+        <p class="pr-savings" id="vc-o-opp"></p>
+        <h4>Evidence that would help you decide</h4>
+        <ul class="pr-gets vc-gaps" id="vc-gaps"></ul>
+        <div class="pr-actions no-print">
+          <button type="button" class="btn btn-gold" id="vc-print">Print or save as PDF</button>
+          <button type="button" class="btn btn-outline btn-small" id="vc-copy">Copy summary</button>
+          <button type="button" class="btn btn-outline btn-small" id="vc-reset">Clear</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" class="no-print">
+  <div class="wrap">
+    <div class="card">
+      <h3 style="margin-bottom:8px">How the numbers work</h3>
+      <ul class="pr-decisions">
+        <li><b>Financial cost</b> is the direct cost you enter.</li>
+        <li><b>Human cost</b> is enrolled people × staff hours per person × staff cost per hour.</li>
+        <li><b>Participant cost</b> is enrolled people × visits × (hours per visit × value of an hour + out-of-pocket per visit). It is borne by the people you supervise, so it is shown beside the agency's cost, not inside it.</li>
+        <li><b>Opportunity cost</b> is the agency cost divided by the cost of your alternative: what the same money could buy instead.</li>
+        <li><b>Tangible value</b> is outcomes avoided × cost of each, plus other documented savings. <b>Net value</b> is tangible value minus agency cost.</li>
+        <li><b>Intangible score</b> is the average of the ratings you gave, shown out of 100. Ratings marked "Not known" are left out and listed as evidence to gather.</li>
+      </ul>
+      <p class="pr-help" style="margin-top:12px">Educational information for leadership discussion. It is not an evaluation method and does not replace program evaluation, budget analysis or legal advice.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="tagline">Strong leaders. Stronger organizations. Stronger communities.</p>
+    <p>NAPE Executive Leadership Experience — coming soon</p>
+    <p class="foot-legal">This is a prototype for demonstration and feedback — not a live NAPE program. <a href="/privacy">Privacy Notice</a> · <a href="/terms">Terms &amp; Disclaimers</a></p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/calculator.js"></script>
+</body>
+</html>
