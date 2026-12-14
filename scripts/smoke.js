@@ -128,36 +128,63 @@ const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/conne
   if ((await page.inputValue("#pr-who")) !== "") throw new Error("/proposal: prepared-for name survived clearing device data");
   await page.evaluate(() => localStorage.clear());
 
-  // 1e. Practice value calculator: four costs, net value, evidence gaps, escaping, clear
+  // 1e. Practice value calculator: quick path, breakdown override, plain-language results, math, ratings, phone bar
   await page.goto(`http://localhost:${PORT}/calculator`);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  if (!(await page.textContent("#vc-verdict")).includes("Enter the practice")) throw new Error("/calculator: empty state wrong");
+  if (!(await page.textContent("#vc-verdict")).includes("Enter how many people")) throw new Error("/calculator: empty state wrong");
+  if (await page.$eval(".vc-more", d => d.open)) throw new Error("/calculator: detail sections should start closed");
+  // Quick path: two numbers give a result
   await page.fill("#vc-participants", "100");
+  await page.fill("#vc-quick", "50000");
+  if ((await page.textContent("#vc-o-agency")) !== "$50,000" || !(await page.textContent("#vc-o-src")).includes("your estimate")) throw new Error("/calculator: quick estimate not used");
+  if (!(await page.textContent("#vc-plain")).includes("or $500 for each of the 100 people enrolled")) throw new Error("/calculator: plain-language cost sentence missing");
+  // Breakdown overrides the quick estimate
+  const openSection = async (title) => page.click(`.vc-more summary:has-text("${title}")`);
+  await openSection("Completion and skills");
   await page.fill("#vc-completers", "80");
   await page.fill("#vc-prepared", "50");
+  await openSection("Break down the agency cost");
   await page.fill("#vc-direct", "20000");
   await page.fill("#vc-staff-hours", "10");
   await page.fill("#vc-staff-rate", "50");
+  await openSection("Cost to participants");
   await page.fill("#vc-visits", "10");
   await page.fill("#vc-visit-hours", "2");
   await page.fill("#vc-wage", "15");
   await page.fill("#vc-pocket", "5");
+  await openSection("Value you can count");
   await page.fill("#vc-avoided", "10");
   await page.fill("#vc-avoided-cost", "5000");
-  const vc = await page.evaluate(() => ({ agency: document.getElementById("vc-o-agency").textContent, part: document.getElementById("vc-o-part").textContent, net: document.getElementById("vc-net").textContent, comp: document.getElementById("vc-o-percomp").textContent, prep: document.getElementById("vc-o-perprep").textContent, opp: document.getElementById("vc-o-opp").textContent }));
   // agency = 20,000 + 100*10*50 = 70,000; participant = 100*10*2*15 + 100*10*5 = 35,000; benefit 50,000; net -20,000
-  if (vc.agency !== "$70,000" || vc.part !== "$35,000" || vc.net !== "\u2212$20,000" || vc.comp !== "$875" || vc.prep !== "$1,400")
+  const vc = await page.evaluate(() => ({ agency: document.getElementById("vc-o-agency").textContent, src: document.getElementById("vc-o-src").textContent, part: document.getElementById("vc-o-part").textContent, net: document.getElementById("vc-net").textContent, plain: document.getElementById("vc-plain").textContent, math: document.getElementById("vc-math").textContent }));
+  if (vc.agency !== "$70,000" || !vc.src.includes("breakdown") || vc.part !== "$35,000" || vc.net !== "\u2212$20,000")
     throw new Error("/calculator: math wrong " + JSON.stringify(vc));
-  if (!vc.opp.includes("30 completers have not yet shown")) throw new Error("/calculator: preparedness gap missing");
+  for (const want of ["each completion costs $875", "each person who is actually prepared costs $1,400", "30 completers have not yet shown those skills", "That is $20,000 less than it costs the agency"])
+    if (!vc.plain.includes(want)) throw new Error("/calculator: plain-language sentence missing: " + want);
+  if (!vc.math.includes("Your quick estimate ($50,000) is not used") || !vc.math.includes("Net value = $50,000 \u2212 $70,000 = \u2212$20,000")) throw new Error("/calculator: math panel wrong");
   if (!(await page.textContent("#vc-gaps")).includes("comparison that shows the practice")) throw new Error("/calculator: evidence gap missing");
+  // Rating buttons
+  await openSection("harder to measure");
+  await page.click('label:has(input[name="vc-r-effect"][value="4"])');
+  if ((await page.textContent("#vc-o-score")) !== "75 / 100") throw new Error("/calculator: rating buttons not scored");
+  // Escaping
   await page.fill("#vc-name", "<img src=x onerror=window.__vc=1>");
+  await openSection("What else the money could do");
   await page.fill("#vc-alt", "<b>vouchers</b>");
   await page.fill("#vc-alt-cost", "100");
   if (await page.$("#vc-main img") || (await page.evaluate(() => window.__vc))) throw new Error("/calculator: input not escaped");
-  if (!(await page.textContent("#vc-o-opp")).includes("700 \u00d7 <b>vouchers</b>")) throw new Error("/calculator: opportunity cost wrong");
+  if (!(await page.textContent("#vc-plain")).includes("700 \u00d7 <b>vouchers</b>")) throw new Error("/calculator: opportunity cost wrong");
+  // Saved on the device; filled sections reopen
   await page.reload();
   if ((await page.inputValue("#vc-participants")) !== "100") throw new Error("/calculator: inputs not remembered on this device");
+  if (!(await page.$eval("#vc-direct", el => el.closest("details").open))) throw new Error("/calculator: filled section not reopened");
+  // Phone: summary bar is visible, shows the headline and does not cover the feedback button
+  await page.setViewportSize({ width: 390, height: 844 });
+  const bar = await page.evaluate(() => { const b = document.getElementById("vc-bar"); const f = document.querySelector(".fb"); const br = b.getBoundingClientRect(); const fr = f ? f.getBoundingClientRect() : null; return { shown: getComputedStyle(b).display !== "none", text: b.textContent, overlap: fr ? fr.bottom > br.top : false }; });
+  if (!bar.shown || !bar.text.includes("\u2212$20,000") || bar.overlap) throw new Error("/calculator: phone bar wrong " + JSON.stringify(bar));
+  await page.setViewportSize({ width: 1280, height: 720 });
+  if (await page.$eval("#vc-bar", b => getComputedStyle(b).display !== "none")) throw new Error("/calculator: phone bar shown on desktop");
   await page.click("#vc-reset");
   if ((await page.textContent("#vc-net")) !== "$0") throw new Error("/calculator: clear failed");
   await page.click("#vc-example");

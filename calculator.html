@@ -55,53 +55,56 @@
       <form id="vc-form" class="pr-steps" autocomplete="off">
 
         <div class="card pr-step">
-          <h3><span class="pr-num">1</span> The practice</h3>
-          <p class="pr-help">Name it and say how many people it reaches in a year.</p>
+          <h3><span class="pr-num">1</span> Quick estimate</h3>
+          <p class="pr-help">Three answers give you a first result. Add detail below when you have it.</p>
           <div class="form-field"><label for="vc-name">Practice or program</label><input type="text" id="vc-name" maxlength="120" placeholder="For example, a cognitive-behavioral group program"></div>
           <div class="vc-row">
-            <div class="form-field"><label for="vc-participants">People enrolled per year</label><input type="number" id="vc-participants" min="0" step="1" inputmode="numeric"></div>
-            <div class="form-field"><label for="vc-completers">People who complete it</label><input type="number" id="vc-completers" min="0" step="1" inputmode="numeric"></div>
-            <div class="form-field"><label for="vc-prepared">Completers who showed the skills (not just attended)</label><input type="number" id="vc-prepared" min="0" step="1" inputmode="numeric" aria-describedby="vc-prepared-help"></div>
+            <div class="form-field"><label for="vc-participants">People enrolled per year</label><div class="vc-input"><input type="number" id="vc-participants" min="0" step="1" inputmode="numeric"><span class="vc-suf">people</span></div></div>
+            <div class="form-field"><label for="vc-quick">What it costs the agency per year</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-quick" min="0" step="100" inputmode="decimal" aria-describedby="vc-quick-help"></div></div>
           </div>
-          <p class="pr-help" id="vc-prepared-help">Completion shows attendance and participation. Leave the last box blank if you do not measure skills; the gap is part of the answer.</p>
+          <p class="pr-help" id="vc-quick-help">Your best total for contracts, materials and staff time. If you fill in the cost breakdown below, the breakdown is used instead.</p>
         </div>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">2</span> Financial cost</h3>
-          <p class="pr-help">Dollars the agency spends on the practice each year, apart from staff time.</p>
-          <div class="form-field"><label for="vc-direct">Direct cost per year (contracts, materials, licenses, space)</label><input type="number" id="vc-direct" min="0" step="100" inputmode="decimal"></div>
-        </div>
-
-        <div class="card pr-step">
-          <h3><span class="pr-num">3</span> Human cost</h3>
-          <p class="pr-help">Staff time, energy and attention. Count delivery, referrals, tracking, reporting and follow-up.</p>
+        <details class="card vc-more" data-section>
+          <summary><span class="pr-num">2</span> Completion and skills <span class="vc-status" data-status></span></summary>
+          <p class="pr-help">Completion shows attendance and participation, not preparedness. Leave the last box blank if you do not measure skills; that gap is part of the answer.</p>
           <div class="vc-row">
-            <div class="form-field"><label for="vc-staff-hours">Staff hours per enrolled person per year</label><input type="number" id="vc-staff-hours" min="0" step="0.5" inputmode="decimal"></div>
-            <div class="form-field"><label for="vc-staff-rate">Staff cost per hour (salary plus benefits)</label><input type="number" id="vc-staff-rate" min="0" step="1" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-completers">People who complete it</label><div class="vc-input"><input type="number" id="vc-completers" min="0" step="1" inputmode="numeric"><span class="vc-suf">people</span></div></div>
+            <div class="form-field"><label for="vc-prepared">Completers who showed the skills</label><div class="vc-input"><input type="number" id="vc-prepared" min="0" step="1" inputmode="numeric"><span class="vc-suf">people</span></div></div>
           </div>
-        </div>
+        </details>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">4</span> Participant cost</h3>
+        <details class="card vc-more" data-section>
+          <summary><span class="pr-num">3</span> Break down the agency cost <span class="vc-status" data-status></span></summary>
+          <p class="pr-help">Financial cost is what you spend apart from staff time. Human cost is staff time, energy and attention: delivery, referrals, tracking, reporting and follow-up.</p>
+          <div class="form-field"><label for="vc-direct">Direct cost per year (contracts, materials, licenses, space)</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-direct" min="0" step="100" inputmode="decimal"></div></div>
+          <div class="vc-row">
+            <div class="form-field"><label for="vc-staff-hours">Staff time per enrolled person</label><div class="vc-input"><input type="number" id="vc-staff-hours" min="0" step="0.5" inputmode="decimal"><span class="vc-suf">hours / year</span></div></div>
+            <div class="form-field"><label for="vc-staff-rate">Staff cost per hour, with benefits</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-staff-rate" min="0" step="1" inputmode="decimal"><span class="vc-suf">/ hour</span></div></div>
+          </div>
+        </details>
+
+        <details class="card vc-more" data-section>
+          <summary><span class="pr-num">4</span> Cost to participants <span class="vc-status" data-status></span></summary>
           <p class="pr-help">The burden on people under supervision: missed work, childcare, transportation and fees.</p>
           <div class="vc-row">
-            <div class="form-field"><label for="vc-visits">Required sessions or visits per person</label><input type="number" id="vc-visits" min="0" step="1" inputmode="numeric"></div>
-            <div class="form-field"><label for="vc-visit-hours">Hours each one takes, including travel</label><input type="number" id="vc-visit-hours" min="0" step="0.25" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-visits">Required sessions or visits per person</label><div class="vc-input"><input type="number" id="vc-visits" min="0" step="1" inputmode="numeric"><span class="vc-suf">visits</span></div></div>
+            <div class="form-field"><label for="vc-visit-hours">Time each one takes, with travel</label><div class="vc-input"><input type="number" id="vc-visit-hours" min="0" step="0.25" inputmode="decimal"><span class="vc-suf">hours</span></div></div>
           </div>
           <div class="vc-row">
-            <div class="form-field"><label for="vc-wage">Value of a participant's hour (for example, wages lost)</label><input type="number" id="vc-wage" min="0" step="0.5" inputmode="decimal"></div>
-            <div class="form-field"><label for="vc-pocket">Out-of-pocket per visit (childcare, transport, fees)</label><input type="number" id="vc-pocket" min="0" step="1" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-wage">Value of a participant's hour (wages lost)</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-wage" min="0" step="0.5" inputmode="decimal"><span class="vc-suf">/ hour</span></div></div>
+            <div class="form-field"><label for="vc-pocket">Out-of-pocket per visit (childcare, transport, fees)</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-pocket" min="0" step="1" inputmode="decimal"></div></div>
           </div>
-        </div>
+        </details>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">5</span> What it delivers (tangible)</h3>
+        <details class="card vc-more" data-section>
+          <summary><span class="pr-num">5</span> Value you can count <span class="vc-status" data-status></span></summary>
           <p class="pr-help">Outcomes you can count and price. Use only results you can tie to this practice.</p>
           <div class="vc-row">
-            <div class="form-field"><label for="vc-avoided">Adverse outcomes avoided per year (for example, revocations)</label><input type="number" id="vc-avoided" min="0" step="1" inputmode="numeric"></div>
-            <div class="form-field"><label for="vc-avoided-cost">Cost of each one avoided (jail days, court time, staff time)</label><input type="number" id="vc-avoided-cost" min="0" step="100" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-avoided">Adverse outcomes avoided per year (for example, revocations)</label><div class="vc-input"><input type="number" id="vc-avoided" min="0" step="1" inputmode="numeric"><span class="vc-suf">per year</span></div></div>
+            <div class="form-field"><label for="vc-avoided-cost">Cost of each one (jail days, court and staff time)</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-avoided-cost" min="0" step="100" inputmode="decimal"></div></div>
           </div>
-          <div class="form-field"><label for="vc-other">Other savings per year you can document</label><input type="number" id="vc-other" min="0" step="100" inputmode="decimal"></div>
+          <div class="form-field"><label for="vc-other">Other savings per year you can document</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-other" min="0" step="100" inputmode="decimal"></div></div>
           <div class="form-field"><label for="vc-evidence">How do you know the practice caused these results?</label>
             <select id="vc-evidence">
               <option value="none">We have not measured it</option>
@@ -111,39 +114,40 @@
               <option value="rigorous">A rigorous evaluation (randomized or strong quasi-experimental)</option>
             </select>
           </div>
-        </div>
+        </details>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">6</span> Opportunity cost</h3>
-          <p class="pr-help">What else could these agency resources do? Name one alternative and its cost per person or per unit.</p>
+        <details class="card vc-more" data-section>
+          <summary><span class="pr-num">6</span> What else the money could do <span class="vc-status" data-status></span></summary>
+          <p class="pr-help">Opportunity cost: name one alternative and its cost per person or unit.</p>
           <div class="vc-row">
             <div class="form-field"><label for="vc-alt">Alternative use</label><input type="text" id="vc-alt" maxlength="80" placeholder="For example, transportation vouchers"></div>
-            <div class="form-field"><label for="vc-alt-cost">Cost per person or unit</label><input type="number" id="vc-alt-cost" min="0" step="1" inputmode="decimal"></div>
+            <div class="form-field"><label for="vc-alt-cost">Cost per person or unit</label><div class="vc-input"><span class="vc-pre">$</span><input type="number" id="vc-alt-cost" min="0" step="1" inputmode="decimal"></div></div>
           </div>
-        </div>
+        </details>
 
-        <div class="card pr-step">
-          <h3><span class="pr-num">7</span> What is harder to measure (intangible)</h3>
+        <details class="card vc-more" data-section>
+          <summary><span class="pr-num">7</span> Value that is harder to measure <span class="vc-status" data-status></span></summary>
           <p class="pr-help">Rate each from 1 (poor) to 5 (strong). Choose "Not known" when you lack the information; those become the evidence to gather.</p>
           <div id="vc-ratings" class="vc-ratings"></div>
-        </div>
+        </details>
       </form>
 
-      <aside class="pr-summary card" aria-labelledby="vc-sum-h">
+      <aside class="pr-summary card" id="vc-summary" aria-labelledby="vc-sum-h">
         <h3 id="vc-sum-h">Value summary</h3>
         <div class="pr-big"><span id="vc-net">$0</span><small id="vc-net-label">net value to the agency per year</small></div>
-        <div id="vc-verdict" class="bud" aria-live="polite"></div>
+        <div id="vc-verdict" class="bud"></div>
+        <h4>What this means</h4>
+        <ul class="vc-plain" id="vc-plain"></ul>
         <dl class="pr-lines">
-          <div><dt>Financial cost</dt><dd id="vc-o-fin">$0</dd></div>
-          <div><dt>Human cost (<span id="vc-o-hours">0</span> staff hours)</dt><dd id="vc-o-human">$0</dd></div>
-          <div class="strong"><dt>Agency cost per year</dt><dd id="vc-o-agency">$0</dd></div>
-          <div><dt>Participant cost (<span id="vc-o-phours">0</span> hours)</dt><dd id="vc-o-part">$0</dd></div>
-          <div><dt>Tangible value delivered</dt><dd id="vc-o-benefit">$0</dd></div>
-          <div><dt>Agency cost per completer</dt><dd id="vc-o-percomp">—</dd></div>
-          <div><dt>Per person who showed the skills</dt><dd id="vc-o-perprep">—</dd></div>
-          <div><dt>Intangible score</dt><dd id="vc-o-score">—</dd></div>
+          <div><dt>Agency cost per year <span class="vc-src" id="vc-o-src"></span></dt><dd id="vc-o-agency">$0</dd></div>
+          <div><dt>Cost to participants</dt><dd id="vc-o-part">$0</dd></div>
+          <div><dt>Value you can count</dt><dd id="vc-o-benefit">$0</dd></div>
+          <div><dt>Harder-to-measure score</dt><dd id="vc-o-score">—</dd></div>
         </dl>
-        <p class="pr-savings" id="vc-o-opp"></p>
+        <details class="vc-how">
+          <summary>Show the math</summary>
+          <ul id="vc-math"></ul>
+        </details>
         <h4>Evidence that would help you decide</h4>
         <ul class="pr-gets vc-gaps" id="vc-gaps"></ul>
         <div class="pr-actions no-print">
@@ -151,16 +155,23 @@
           <button type="button" class="btn btn-outline btn-small" id="vc-copy">Copy summary</button>
           <button type="button" class="btn btn-outline btn-small" id="vc-reset">Clear</button>
         </div>
+        <p class="sr-only" id="vc-live" aria-live="polite"></p>
       </aside>
     </div>
   </div>
 </section>
+
+<div class="vc-bar no-print" id="vc-bar">
+  <div><span class="vc-bar-num" id="vc-bar-net">$0</span><span class="vc-bar-label" id="vc-bar-label">Enter what it costs to see a result</span></div>
+  <a class="btn btn-gold btn-small" href="#vc-summary" id="vc-bar-go">See summary</a>
+</div>
 
 <section style="padding-top:0" class="no-print">
   <div class="wrap">
     <div class="card">
       <h3 style="margin-bottom:8px">How the numbers work</h3>
       <ul class="pr-decisions">
+        <li><b>Agency cost</b> is your quick estimate, or, once you fill in the breakdown, the direct cost plus staff time. "Show the math" in the summary lists each step with your numbers.</li>
         <li><b>Financial cost</b> is the direct cost you enter.</li>
         <li><b>Human cost</b> is enrolled people × staff hours per person × staff cost per hour.</li>
         <li><b>Participant cost</b> is enrolled people × visits × (hours per visit × value of an hour + out-of-pocket per visit). It is borne by the people you supervise, so it is shown beside the agency's cost, not inside it.</li>
