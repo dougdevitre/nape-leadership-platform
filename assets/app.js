@@ -18,7 +18,8 @@ const NAPE = {
     PROFILE: "nape_profile_v1",
     BACKUP: "nape_backup_v1",
     PROPOSAL: "nape_proposal_v1",
-    PROPOSAL_DOC: "nape_proposal_doc_v1"
+    PROPOSAL_DOC: "nape_proposal_doc_v1",
+    CALC: "nape_calculator_v1"
   }
 };
 
@@ -147,10 +148,10 @@ function napeAddGoal(stage, title, milestones, targetDate) {
 (function initFeedback() {
   if (!document.querySelector(".site-nav")) return;
 
-  const PAGE_MAP = { "": "Home", "index": "Home", "journey": "Journey", "growth": "Growth Plan", "reflections": "Reflections", "resources": "Resources", "connect": "Connect", "media": "Media", "proposal": "Proposal" };
+  const PAGE_MAP = { "": "Home", "index": "Home", "journey": "Journey", "growth": "Growth Plan", "reflections": "Reflections", "resources": "Resources", "connect": "Connect", "media": "Media", "calculator": "Calculator", "proposal": "Proposal" };
   const seg = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
   const current = Object.hasOwn(PAGE_MAP, seg) ? PAGE_MAP[seg] : "General";
-  const PAGES = ["Home", "Journey", "Growth Plan", "Reflections", "Resources", "Connect", "Media", "Proposal", "General"];
+  const PAGES = ["Home", "Journey", "Growth Plan", "Reflections", "Resources", "Connect", "Media", "Calculator", "Proposal", "General"];
   const TYPES = ["Bug", "Content", "Design", "Idea", "Question"];
 
   const wrap = document.createElement("div");

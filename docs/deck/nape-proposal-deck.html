@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>NAPE Leadership Platform: Support Proposal Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Deck built to docs/deck-playbook.md: 1920x1080, 128px margins, nothing under 24px.
+   Plain rules are the finished look; animations only supply the starting state in from{}. */
+:root{
+  --dark:#16233D; --light:#FBF9F4; --accent:#2E7D6E; --alert:#A33A2B;
+  --ink:#1E2E4F; --ink2:#4A5566; --line:#D8D2C4; --sky:#E9C46A; --tint:#E4F0ED; --gold:#C9962E; --goldtint:#F7EDD8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2b2f36;font-family:'Public Sans',Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;width:1920px;height:1080px;margin:0 auto 40px;background:var(--light);overflow:hidden;padding:120px 128px 0}
+.slide.dark{background:var(--dark);color:#F2EEE6}
+.slide.accent{background:var(--accent);color:#fff}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:88px;line-height:1.05}
+h2{font-size:64px;line-height:1.08;max-width:1560px;color:var(--ink)}
+.dark h2,.dark h1,.accent h2,.accent h1{color:#fff}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.dark .kicker{color:var(--sky)} .accent .kicker{color:#fff}
+p,li,td,th{font-size:30px;line-height:1.4}
+.lede{font-size:40px;line-height:1.3;color:var(--ink2);max-width:1400px;margin-top:36px}
+.dark .lede{color:#D3DAE6} .accent .lede{color:#FFFFFF}
+.foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--ink2);border-top:2px solid var(--line);padding-top:16px}
+.dark .foot{color:#AEB9CC;border-color:#2F4266} .accent .foot{color:#FFFFFF;border-color:#5C9E91}
+.flag{display:inline-block;font-size:24px;font-weight:700;background:var(--goldtint);color:#7A5512;border:2px solid var(--gold);border-radius:8px;padding:2px 12px;vertical-align:middle}
+.dark .flag{background:#2A3A5C;color:var(--sky);border-color:var(--sky)}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1000}}
+.in{animation:rise .6s ease-out both;animation-delay:calc(var(--i,0) * 110ms)}
+@media (prefers-reduced-motion:reduce){.in,.drawn path{animation:none!important}}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  body{background:#fff}
+  .slide{margin:0;page-break-after:always;break-after:page}
+  .in,.drawn path{animation:none!important}
+}
+
+/* components */
+.grid{display:grid;gap:36px;margin-top:72px}
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:44px 40px 40px;min-height:360px}
+.card h3{font-family:'Fraunces',Georgia,serif;font-size:40px;line-height:1.15;margin-bottom:14px;color:var(--ink)}
+.card p{color:var(--ink2)}
+.card.pick{border-color:var(--accent);background:var(--tint)}
+.num{font-family:'Fraunces',Georgia,serif;font-size:64px;font-weight:700;color:var(--accent);line-height:1}
+.agenda li{list-style:none;font-size:40px;padding:26px 0;border-bottom:2px solid var(--line);display:flex;gap:40px;align-items:baseline}
+.agenda b{font-family:'Fraunces',Georgia,serif;color:var(--accent);font-size:40px;width:60px}
+table{border-collapse:collapse;width:100%;margin-top:44px}
+th{font-size:26px;text-align:left;background:var(--ink);color:#fff;padding:16px 22px}
+td{font-size:26px;padding:15px 22px;border-bottom:2px solid var(--line);color:var(--ink2);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+td.pick,th.pick{background:var(--tint)} th.pick{background:var(--accent)}
+.flow{display:flex;align-items:center;gap:0;margin-top:72px}
+.node{width:330px;min-height:190px;border-radius:20px;padding:28px;background:#22355A;border:2px solid #3A5283}
+.node h3{font-size:32px;color:#fff;margin-bottom:10px}
+.node p{font-size:24px;color:#C9D3E4;line-height:1.35}
+.node.ok{background:var(--accent);border-color:#5CB3A2}
+.arrow{flex:1;height:4px;background:var(--sky);position:relative;min-width:40px}
+.arrow:after{content:"";position:absolute;right:-2px;top:-10px;border-left:20px solid var(--sky);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.bypass{margin-top:56px;display:flex;gap:28px;align-items:center;font-size:30px;color:#F2EEE6}
+.bypass .x{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:700;color:#fff;background:var(--alert);border-radius:10px;padding:6px 18px}
+.timeline{position:relative;margin-top:110px;height:470px}
+.tl-axis{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;font-size:24px;color:var(--ink2);border-bottom:2px solid var(--line);padding-bottom:10px}
+.bar{position:absolute;height:74px;border-radius:12px;background:var(--tint);border:2px solid var(--accent);display:flex;align-items:center;padding:0 22px;font-size:26px;font-weight:600;color:var(--ink);white-space:nowrap}
+.bar.gold{background:var(--goldtint);border-color:var(--gold)}
+.bar.solid{background:var(--accent);color:#fff}
+.big{font-family:'Fraunces',Georgia,serif;font-size:200px;line-height:.95;font-weight:700;color:#fff}
+.hero-row{display:flex;gap:80px;margin-top:64px}
+.hero-row div{flex:1;border-top:4px solid rgba(255,255,255,.55);padding-top:24px}
+.hero-row b{display:block;font-family:'Fraunces',Georgia,serif;font-size:64px;line-height:1.05}
+.hero-row span{font-size:30px;color:#FFFFFF}
+.steps li{list-style:none;display:flex;gap:36px;align-items:flex-start;padding:28px 0;border-bottom:2px solid #2F4266}
+.steps .n{font-family:'Fraunces',Georgia,serif;font-size:64px;line-height:1;color:var(--sky);width:70px}
+.steps p{font-size:36px;color:#F2EEE6}
+.steps p small{display:block;font-size:26px;color:#AEB9CC;margin-top:6px}
+.contact{margin-top:28px;font-size:28px;color:#D3DAE6}
+</style>
+</head>
+<body>
+
+<!-- 1. Cover (dark) -->
+<section class="slide dark" id="s01" data-transition="fade">
+  <p class="kicker in">Proposal for the NAPE leadership team</p>
+  <h1 class="in" style="--i:1;max-width:1500px">Members-only access to the Executive Leadership Experience</h1>
+  <p class="lede in" style="--i:2">Hosting, fixes and administrator support, with 1-, 2- and 3-year options.</p>
+  <p class="contact in" style="--i:3;margin-top:120px">Prepared by Doug Devitre · dougdevitre@gmail.com · 314.496.5973</p>
+  <p class="contact in" style="--i:4;font-size:24px">Planning proposal, not legal advice. Prices marked <span class="flag">CONFIRM</span> are proposed, not final.</p>
+  <div class="foot"><span>NAPE Leadership Platform</span><span>1</span></div>
+</section>
+
+<!-- 2. Agenda -->
+<section class="slide" id="s02" data-transition="fade">
+  <p class="kicker">Agenda</p>
+  <h2>Where we are, what changes, your options, the decision</h2>
+  <ol class="agenda" style="margin-top:56px">
+    <li class="in" style="--i:1"><b>1</b>Where the platform stands today</li>
+    <li class="in" style="--i:2"><b>2</b>What a members-only login really involves</li>
+    <li class="in" style="--i:3"><b>3</b>Support packages, terms and timeline</li>
+    <li class="in" style="--i:4"><b>4</b>Risks, ownership and the decision we need</li>
+  </ol>
+  <div class="foot"><span>Source: NAPE support proposal, Sept 30, 2026</span><span>2</span></div>
+</section>
+
+<!-- 3. Today -->
+<section class="slide" id="s03" data-transition="fade">
+  <p class="kicker">Where we are</p>
+  <h2>NAPE's curriculum is built and live, but anyone with the link can open it</h2>
+  <div class="grid g3">
+    <div class="card in" style="--i:1"><h3>Built</h3><p>Framework explorer, self-assessment, growth plan, reflections, practices, partner connections and media tools.</p></div>
+    <div class="card in" style="--i:2"><h3>Open</h3><p>No accounts. Every page is reachable by anyone who has the address.</p></div>
+    <div class="card in" style="--i:3"><h3>On-device</h3><p>Members' goals and reflections stay in their own browser and never reach a server.</p></div>
+  </div>
+  <div class="foot"><span>Source: platform repository review, Sept 2026</span><span>3</span></div>
+</section>
+
+<!-- 4. What changes -->
+<section class="slide" id="s04" data-transition="fade">
+  <p class="kicker">What changes</p>
+  <h2>Gating it behind a membership login turns a prototype into a member service</h2>
+  <div class="grid g2">
+    <div class="card in" style="--i:1"><h3>Today: a prototype</h3><p>No sign-in data, no member records, nothing to support beyond the site itself.</p></div>
+    <div class="card pick in" style="--i:2"><h3>After: a member service</h3><p>Sign-in identities, access decisions and an administrator who adds and removes members. That brings hosting, support and privacy duties with it.</p></div>
+  </div>
+  <div class="foot"><span>Source: NAPE support proposal, §1</span><span>4</span></div>
+</section>
+
+<!-- 5. Hero: server check (dark) -->
+<section class="slide dark" id="s05" data-transition="fade">
+  <p class="kicker">Section turn</p>
+  <h2>A login screen alone isn't enough; access has to be checked on the server</h2>
+  <div class="flow">
+    <div class="node in" style="--i:1"><h3>Member</h3><p>Opens a curriculum page</p></div>
+    <div class="arrow in" style="--i:2"></div>
+    <div class="node in" style="--i:3"><h3>Sign in</h3><p>Clerk confirms who they are</p></div>
+    <div class="arrow in" style="--i:4"></div>
+    <div class="node ok in" style="--i:5"><h3>Server check</h3><p>Is this person a current NAPE member?</p></div>
+    <div class="arrow in" style="--i:6"></div>
+    <div class="node in" style="--i:7"><h3>Curriculum</h3><p>Served only after the check passes</p></div>
+  </div>
+  <p class="bypass in" style="--i:8"><span class="x">Browser-only check</span> Anyone can skip it by requesting the page directly, so it is not real protection.</p>
+  <div class="foot"><span>Source: NAPE support proposal, §4</span><span>5</span></div>
+</section>
+
+<!-- 6. Decisions -->
+<section class="slide" id="s06" data-transition="fade">
+  <p class="kicker">Your decisions</p>
+  <h2>Five decisions from NAPE shape the cost and the timeline</h2>
+  <table class="in" style="--i:1">
+    <tr><th style="width:36%">Decision</th><th>Options</th></tr>
+    <tr><td>1. How people become members</td><td>Administrator invites · roster-checked sign-up · linked to paid dues</td></tr>
+    <tr><td>2. Where membership status lives</td><td>In the login system only, or synced from NAPE's membership records</td></tr>
+    <tr><td>3. Where progress is kept</td><td>On each member's device, or in accounts <span class="flag">FOR COUNSEL</span></td></tr>
+    <tr><td>4. Who administers access</td><td>One named person and a backup, or a small team</td></tr>
+    <tr><td>5. Existing contacts</td><td>Carry over interest-form contacts, or ask everyone to register</td></tr>
+  </table>
+  <div class="foot"><span>Source: NAPE support proposal, §4</span><span>6</span></div>
+</section>
+
+<!-- 7. Workstreams -->
+<section class="slide" id="s07" data-transition="fade">
+  <p class="kicker">Scope</p>
+  <h2>One support plan covers hosting, requested fixes and help for your administrator</h2>
+  <div class="grid g3">
+    <div class="card in" style="--i:1"><div class="num">1</div><h3 style="margin-top:18px">Hosting</h3><p>Monitoring, security patches, backups, and a yearly restore test.</p></div>
+    <div class="card in" style="--i:2"><div class="num">2</div><h3 style="margin-top:18px">Fixes</h3><p>One request inbox. Bugs are always covered; changes use the monthly allowance.</p></div>
+    <div class="card in" style="--i:3"><div class="num">3</div><h3 style="margin-top:18px">Admin support</h3><p>Onboarding, a written runbook, office hours and response targets.</p></div>
+  </div>
+  <div class="foot"><span>Source: NAPE support proposal, §3</span><span>7</span></div>
+</section>
+
+<!-- 8. Packages -->
+<section class="slide" id="s08" data-transition="fade">
+  <p class="kicker">Options</p>
+  <h2>Three packages scale from a stable site to a fully managed program</h2>
+  <table class="in" style="--i:1">
+    <tr><th style="width:30%"></th><th>Essentials</th><th class="pick">Standard</th><th>Partner</th></tr>
+    <tr><td>Monthly fee (1-year rate) <span class="flag">CONFIRM</span></td><td>$750</td><td class="pick">$1,500</td><td>$2,750</td></tr>
+    <tr><td>Change hours each month</td><td>None ($150/hr)</td><td class="pick">4 hours</td><td>8 hours</td></tr>
+    <tr><td>Office hours</td><td>On request</td><td class="pick">Monthly</td><td>Twice monthly</td></tr>
+    <tr><td>Urgent response</td><td>1 business day</td><td class="pick">4 business hours</td><td>2 business hours</td></tr>
+    <tr><td>Reports and planning</td><td>Annual</td><td class="pick">Quarterly reports</td><td>Quarterly reviews</td></tr>
+  </table>
+  <div class="foot"><span>Source: NAPE support proposal, §5 and §8. Vendor subscriptions billed separately.</span><span>8</span></div>
+</section>
+
+<!-- 9. Hero: recommendation (accent) -->
+<section class="slide accent" id="s09" data-transition="fade">
+  <p class="kicker">Our recommendation</p>
+  <h2>Standard gives NAPE steady improvement and a supported administrator</h2>
+  <div class="hero-row">
+    <div class="in" style="--i:1"><b>4 hours</b><span>of improvements every month</span></div>
+    <div class="in" style="--i:2"><b>Monthly</b><span>office hours for your administrator</span></div>
+    <div class="in" style="--i:3"><b>4 business hours</b><span>to respond when the site or login is down</span></div>
+  </div>
+  <p class="lede in" style="--i:4;margin-top:72px">Essentials suits a fully self-sufficient team; Partner suits a fully managed program.</p>
+  <div class="foot"><span>Source: NAPE support proposal, §5</span><span>9</span></div>
+</section>
+
+<!-- 10. Terms -->
+<section class="slide" id="s10" data-transition="fade">
+  <p class="kicker">Terms <span class="flag">CONFIRM</span></p>
+  <h2>Longer terms lower the yearly cost and lock the rate</h2>
+  <table class="in" style="--i:1">
+    <tr><th style="width:30%">Standard package</th><th>1 year</th><th>2 years</th><th class="pick">3 years</th></tr>
+    <tr><td>Discount on service</td><td>None</td><td>5%</td><td class="pick">10%</td></tr>
+    <tr><td>Service per year</td><td>$18,000</td><td>$17,100</td><td class="pick">$16,200</td></tr>
+    <tr><td>Rate</td><td>Reviewed at renewal</td><td>Held for the term</td><td class="pick">Held for the term</td></tr>
+    <tr><td>Exit</td><td>90 days' notice</td><td>60 days' notice</td><td class="pick">60 days' notice</td></tr>
+  </table>
+  <p class="in" style="--i:2;margin-top:36px;color:var(--ink2)">Example: Standard for 3 years with roster-checked sign-up and the privacy update comes to $58,600, about $19,533 a year.</p>
+  <div class="foot"><span>Source: NAPE support proposal, §6 and §8. One-time build $4,000–$14,000 depending on decision 1.</span><span>10</span></div>
+</section>
+
+<!-- 11. Timeline -->
+<section class="slide" id="s11" data-transition="fade">
+  <p class="kicker">Timeline (estimate)</p>
+  <h2>Members get access in about ten weeks, with a pilot before launch</h2>
+  <div class="timeline">
+    <div class="tl-axis"><span>Week 1</span><span>Week 3</span><span>Week 5</span><span>Week 7</span><span>Week 9</span><span>Week 10</span></div>
+    <div class="bar in" style="--i:1;top:50px;left:0;width:20%">Kickoff and decisions</div>
+    <div class="bar in" style="--i:2;top:140px;left:10%;width:40%">Build the members-only login</div>
+    <div class="bar gold in" style="--i:3;top:230px;left:20%;width:40%">Privacy and terms review with counsel</div>
+    <div class="bar in" style="--i:4;top:320px;left:50%;width:30%">Pilot with a small group</div>
+    <div class="bar solid in" style="--i:5;top:410px;left:70%;width:30%">Launch to members</div>
+  </div>
+  <div class="foot"><span>Source: NAPE support proposal, §7. Depends on how quickly decisions and legal review land.</span><span>11</span></div>
+</section>
+
+<!-- 12. Risks -->
+<section class="slide" id="s12" data-transition="fade">
+  <p class="kicker">Risks <span class="flag">FOR COUNSEL</span></p>
+  <h2>Privacy, staffing and scope risks each have a named safeguard</h2>
+  <table class="in" style="--i:1">
+    <tr><th style="width:44%">Risk</th><th>Safeguard</th></tr>
+    <tr><td>Member sign-in data is new to NAPE</td><td>Collect the minimum, update the Privacy Notice, counsel review</td></tr>
+    <tr><td>One administrator becomes a bottleneck</td><td>Written runbook, a named backup, refresher training</td></tr>
+    <tr><td>"Small fixes" grow into large projects</td><td>Bug, change or feature triage; hours reported monthly</td></tr>
+    <tr><td>Legal review delays launch</td><td>Start it at kickoff, alongside the build</td></tr>
+  </table>
+  <div class="foot"><span>Source: NAPE support proposal, §9</span><span>12</span></div>
+</section>
+
+<!-- 13. Ownership -->
+<section class="slide" id="s13" data-transition="fade">
+  <p class="kicker">Ownership</p>
+  <h2>NAPE owns its accounts and data, so there is never lock-in</h2>
+  <div class="grid g2">
+    <div class="card in" style="--i:1"><h3>NAPE holds the keys</h3><p>The hosting, login, database and domain accounts are in NAPE's name, with us added as an administrator.</p></div>
+    <div class="card in" style="--i:2"><h3>Handoff at any exit</h3><p>Code, documentation, a credential reset and a knowledge-transfer session are included in every term.</p></div>
+  </div>
+  <div class="foot"><span>Source: NAPE support proposal, §6 and §8</span><span>13</span></div>
+</section>
+
+<!-- 14. The ask (dark) -->
+<section class="slide dark" id="s14" data-transition="fade">
+  <p class="kicker">The decision</p>
+  <h2>Choose a package and term, then book a 45-minute kickoff</h2>
+  <ol class="steps" style="margin-top:56px">
+    <li class="in" style="--i:1"><span class="n">1</span><p>Pick a package and a term<small>Or tell us what to change</small></p></li>
+    <li class="in" style="--i:2"><span class="n">2</span><p>Book a 45-minute kickoff call<small>We settle the five decisions there</small></p></li>
+    <li class="in" style="--i:3"><span class="n">3</span><p>Receive the final quote and statement of work<small>Then the build begins</small></p></li>
+  </ol>
+  <p class="contact in" style="--i:4">Doug Devitre · dougdevitre@gmail.com · 314.496.5973 · Planning proposal, not legal advice.</p>
+  <div class="foot"><span>Source: NAPE support proposal, §11</span><span>14</span></div>
+</section>
+
+</body>
+</html>
