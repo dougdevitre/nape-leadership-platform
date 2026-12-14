@@ -191,6 +191,47 @@ const PAGES = ["/", "/journey", "/growth", "/reflections", "/resources", "/conne
   if (!(await page.inputValue("#vc-name")).startsWith("Example")) throw new Error("/calculator: example not loaded");
   await page.evaluate(() => localStorage.clear());
 
+  // 1f. Side-by-side comparison: save two practices, best markers, edit, remove, escaping, device clear
+  await page.goto(`http://localhost:${PORT}/calculator`);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  if (!(await page.textContent("#vc-compare")).includes("No practices saved yet")) throw new Error("/calculator compare: empty state missing");
+  await page.fill("#vc-name", "Group <b>A</b>");
+  await page.fill("#vc-participants", "100");
+  await page.fill("#vc-quick", "50000");
+  await page.click("#vc-save");
+  if ((await page.textContent("#vc-save")) !== "Save changes" || !(await page.textContent("#vc-editing")).includes("Group <b>A</b>")) throw new Error("/calculator compare: editing state wrong after save");
+  await page.click("#vc-new");
+  if ((await page.inputValue("#vc-participants")) !== "" || (await page.textContent("#vc-save")) !== "Save to compare") throw new Error("/calculator compare: new practice did not clear");
+  await page.fill("#vc-name", "Vouchers");
+  await page.fill("#vc-participants", "100");
+  await page.fill("#vc-quick", "30000");
+  await page.click("#vc-save");
+  const cmp = await page.evaluate(() => ({
+    heads: [...document.querySelectorAll(".vc-compare tr:first-child th")].map(th => th.textContent.trim()),
+    best: [...document.querySelectorAll(".vc-compare td.vc-best")].map(td => td.closest("tr").querySelector("th").textContent + "=" + td.textContent.trim()),
+    notes: document.querySelector(".vc-compare-notes").textContent,
+    injected: !!document.querySelector(".vc-compare b")
+  }));
+  if (cmp.heads.length !== 3 || !cmp.heads[1].startsWith("Group <b>A</b>") || !cmp.heads[2].startsWith("Vouchers") || cmp.injected)
+    throw new Error("/calculator compare: columns wrong or not escaped " + JSON.stringify(cmp.heads));
+  if (!cmp.best.some(b => b.startsWith("Cost per person enrolled=$300"))) throw new Error("/calculator compare: best marker wrong " + JSON.stringify(cmp.best));
+  if (!cmp.notes.includes("Vouchers has the strongest net value")) throw new Error("/calculator compare: notes missing " + cmp.notes);
+  await page.click('[data-vc-load]:first-of-type');
+  if ((await page.inputValue("#vc-quick")) !== "50000" || !(await page.textContent("#vc-editing")).includes("Group")) throw new Error("/calculator compare: edit did not load");
+  await page.fill("#vc-quick", "20000");
+  await page.click("#vc-save");
+  if (!(await page.textContent(".vc-compare")).includes("$20,000")) throw new Error("/calculator compare: save changes did not update column");
+  await page.reload();
+  if ((await page.$$(".vc-compare tr:first-child th")).length !== 3) throw new Error("/calculator compare: saved practices not remembered");
+  page.once("dialog", d => d.accept());
+  await page.click('[data-vc-remove]');
+  await page.waitForFunction(() => document.querySelectorAll(".vc-compare tr:first-child th").length === 2);
+  await page.evaluate(() => Object.values(NAPE.KEYS).forEach(k => localStorage.removeItem(k)));
+  await page.reload();
+  if (!(await page.textContent("#vc-compare")).includes("No practices saved yet")) throw new Error("/calculator compare: device clear did not remove saved practices");
+  await page.evaluate(() => localStorage.clear());
+
   // 2. Importing a hostile plan file normalizes and renders cleanly
   await page.goto(`http://localhost:${PORT}/growth`);
   await page.evaluate(() => localStorage.clear());
