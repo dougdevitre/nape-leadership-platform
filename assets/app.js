@@ -19,7 +19,8 @@ const NAPE = {
     BACKUP: "nape_backup_v1",
     PROPOSAL: "nape_proposal_v1",
     PROPOSAL_DOC: "nape_proposal_doc_v1",
-    CALC: "nape_calculator_v1"
+    CALC: "nape_calculator_v1",
+    CALC_SAVED: "nape_calculator_saved_v1"
   }
 };
 
